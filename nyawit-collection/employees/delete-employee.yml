@@ -1,0 +1,30 @@
+info:
+  name: Delete Employee
+  type: http
+  seq: 5
+http:
+  method: DELETE
+  url: '{{base_url}}/api/employees/11'
+  auth:
+    type: bearer
+    token: "{{token}}"
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+examples:
+- name: example
+  request:
+    url: '{{base_url}}/api/employees/11'
+    method: DELETE
+  response:
+    status: 200
+    statusText: OK
+    headers:
+    - name: content-type
+      value: application/json
+    body:
+      type: json
+      data: '{"ok": true, "id": 11}'

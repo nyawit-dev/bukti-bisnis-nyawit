@@ -1,0 +1,36 @@
+info:
+  name: Update Employee
+  type: http
+  seq: 4
+http:
+  method: PUT
+  url: '{{base_url}}/api/employees/1'
+  auth:
+    type: bearer
+    token: "{{token}}"
+  headers:
+  - name: Content-Type
+    value: application/json
+  body:
+    type: json
+    data: '{"name": "Budi Santoso", "email": "budi.santoso@nyawit.local", "position": "Manajer Operasional Senior", "department": "Operasional", "salary_idr": 19500000}'
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+examples:
+- name: example
+  request:
+    url: '{{base_url}}/api/employees/1'
+    method: PUT
+  response:
+    status: 200
+    statusText: OK
+    headers:
+    - name: content-type
+      value: application/json
+    body:
+      type: json
+      data: '{"id": 1, "name": "Budi Santoso", "email": "budi.santoso@nyawit.local", "position": "Manajer Operasional Senior", "department": "Operasional", "salary_idr": 19500000, "status": "active"}'

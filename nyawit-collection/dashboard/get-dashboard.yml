@@ -1,0 +1,30 @@
+info:
+  name: Get Dashboard
+  type: http
+  seq: 1
+http:
+  method: GET
+  url: '{{base_url}}/api/dashboard'
+  auth:
+    type: bearer
+    token: "{{token}}"
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+examples:
+- name: example
+  request:
+    url: '{{base_url}}/api/dashboard'
+    method: GET
+  response:
+    status: 200
+    statusText: OK
+    headers:
+    - name: content-type
+      value: application/json
+    body:
+      type: json
+      data: '{"total_employees": 10, "total_departments": 5, "present_today": 8, "on_leave": 1, "monthly_payroll_idr": 140500000, "recent_activity": [{"text": "Andi Pratama check-in hari ini", "at": "2026-12-27T08:00:00+07:00"}]}'

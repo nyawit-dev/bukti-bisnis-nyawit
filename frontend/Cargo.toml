@@ -1,0 +1,19 @@
+[package]
+name = "bukti-bisnis-frontend"
+version = "0.1.0"
+edition = "2021"
+description = "Frontend GPUI bukti aplikasi bisnis Nyawit (konsumsi backend http://127.0.0.1:8790)"
+
+[[bin]]
+name = "bukti-bisnis-frontend"
+path = "src/main.rs"
+
+[dependencies]
+gpui = "0.3"
+serde_json = "1.0"
+
+[target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies]
+gpui_platform = { version = "0.3", features = ["wayland", "x11"] }
+
+[target.'cfg(not(any(target_os = "linux", target_os = "freebsd")))'.dependencies]
+gpui_platform = "0.3"

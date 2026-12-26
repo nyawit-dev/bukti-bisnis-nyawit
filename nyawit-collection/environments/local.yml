@@ -1,0 +1,8 @@
+name: Local
+variables:
+- name: base_url
+  value: http://127.0.0.1:8790
+  description: Base URL backend bukti bisnis (Rust/axum)
+- name: token
+  value: ''
+  description: Paste token dari response POST /api/auth/login (demo admin@nyawit.local / admin123)

@@ -1,0 +1,36 @@
+info:
+  name: Checkin
+  type: http
+  seq: 2
+http:
+  method: POST
+  url: '{{base_url}}/api/attendance/checkin'
+  auth:
+    type: bearer
+    token: "{{token}}"
+  headers:
+  - name: Content-Type
+    value: application/json
+  body:
+    type: json
+    data: '{"employee_id": 10}'
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+examples:
+- name: example
+  request:
+    url: '{{base_url}}/api/attendance/checkin'
+    method: POST
+  response:
+    status: 201
+    statusText: Created
+    headers:
+    - name: content-type
+      value: application/json
+    body:
+      type: json
+      data: '{"employee_id": 10, "name": "Maya Kusuma", "date": "2026-12-27", "status": "present"}'
